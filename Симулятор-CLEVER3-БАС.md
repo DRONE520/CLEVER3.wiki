@@ -97,7 +97,7 @@ PX4 поддерживает режим HITL для мультикоптеров
 
 Поддерживаемые транспортные средства: Quad (Iris and Solo, Hex (Typhoon H480), Generic quad delta VTOL, Tailsitter, Plane, Rover, Submarine/UUV.
 
-## Установка
+## Установка Gazebo
 [Официальный сайт по установке Gazebo](https://classic.gazebosim.org/tutorials?tut=install_ubuntu&cat=install)
 
 1. Настройте свой компьютер для приема программного обеспечения с package.osrfoundation.org:
@@ -157,4 +157,50 @@ PX4 поддерживает режим HITL для мультикоптеров
 
 `make px4_sitl_default gazebo`
 
+## Установка ROS2
+[ROS2](https://www.ros.org/) (операционная система роботов) может использоваться с PX4 и симулятором Gazebo. Он использует узел [MAVROS](https://docs.px4.io/master/en/ros/mavros_installation.html) MAVLink для связи с PX4.
+
+1. Установка Locale
+
+Нам нужно убедиться, что наша система использует UTF-8:
+
+`sudo apt update && sudo apt install locales`
+`sudo locale-gen en_US en_US.UTF-8`
+`sudo update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8`
+`export LANG=en_US.UTF-8`
+
+2. Добавление репозитория ROS 2
+
+`sudo apt update && sudo apt install curl gnupg2 lsb-release`
+`curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo apt-key add -`
+
+Добавьте репозиторий в список источников:
+
+`sudo sh -c 'echo "deb [arch=$(dpkg --print-architecture)] http://packages.ros.org/ros2/ubuntu $(lsb_release -cs) main" > /etc/apt/sources.list.d/ros2.list'`
+
+3. Установка ROS 2
+
+Сначала обновите список пакетов:
+
+`sudo apt update`
+
+Затем установите ROS 2:
+
+`sudo apt install ros-humble-desktop`
+`sudo apt install ros-humble-ros-base`
+`sudo apt install ros-dev-tools`
+
+4. Источник ROS 2 setup.bash в .bashrc
+
+Это позволит ROS 2 быть доступным каждый раз, когда вы открываете новое окно терминала:
+
+`echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc`
+
+Обновите существующий терминал, запустив:
+
+`source ~/.bashrc`
+
+5. Установите пакет setuptools. Это предотвращает ошибки при компиляции пакетов.
+
+`pip3 install setuptools==58.2.0`
 # Заключение
