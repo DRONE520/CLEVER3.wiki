@@ -107,9 +107,9 @@ PX4 поддерживает режим HITL для мультикоптеров
 
 2. Установите ключ
 
-`wget https://packages.osrfoundation.org/gazebo.key -O - | sudo apt-key add -
+`wget https://packages.osrfoundation.org/gazebo.key -O - | sudo apt-key add -`
 
-sudo apt-get update`
+`sudo apt-get update`
 
 3. Установить Gazebo 9.1
 
@@ -117,41 +117,41 @@ sudo apt-get update`
 
 4. Сама Gazebo не зависит от ROS, поэтому вам также необходимо установить плагин Gazebo для ROS:
 
-`sudo apt install ros-melodic-gazebo9-*
+`sudo apt install ros-melodic-gazebo9-*`
 
-sudo apt install ros-melodic-gazebo-*`
+`sudo apt install ros-melodic-gazebo-*`
 
 5. Установка МАВРОС
 
-`sudo apt install ros-melodic-mavros ros-melodic-mavros-extras
+`sudo apt install ros-melodic-mavros ros-melodic-mavros-extras`
 
-roscd mavros
+`roscd mavros`
 
-sudo wget https://raw.githubusercontent.com/mavlink/mavros/master/mavros/scripts/install_geographiclib_datasets.sh
+`sudo wget https://raw.githubusercontent.com/mavlink/mavros/master/mavros/scripts/install_geographiclib_datasets.sh`
 
-sudo chmod a+x ./install_geographiclib_datasets.sh
+`sudo chmod a+x ./install_geographiclib_datasets.sh`
 
-sudo ./install_geographiclib_datasets.sh `
+`sudo ./install_geographiclib_datasets.sh `
 
 6. Конфигурация PX4 (версия 1.11)
 
-`git clone https://github.com/PX4/Firmware
+`git clone https://github.com/PX4/Firmware`
 
-mv Firmware PX4_Firmware
+`mv Firmware PX4_Firmware`
 
-cd PX4_Firmware
+`cd PX4_Firmware`
 
-git checkout -b xtdrone/dev v1.11.0-beta1
+`git checkout -b xtdrone/dev v1.11.0-beta1`
 
-git submodule update --init --recursive`
+`git submodule update --init --recursive`
 
 Установите необходимые зависимости Python:
 
-`cd ~/PX4_Firmware
+`cd ~/PX4_Firmware`
 
-bash
+`bash`
 
-bash ./Tools/setup/ubuntu.sh --no-nuttx --no-sim-tools`
+`bash ./Tools/setup/ubuntu.sh --no-nuttx --no-sim-tools`
 
 Компилировать:
 
