@@ -91,4 +91,70 @@ PX4 поддерживает режим HITL для мультикоптеров
 
 6. Запустите QGroundControl. Он должен автоматически подключаться к PX4 и Gazebo.
 
-# 5 Заключение
+# 5 Gazebo Simulation (Сборка ПО симуляции БПЛА)
+
+[Gazebo](http://gazebosim.org/)-это мощная среда 3D-моделирования для автономных роботов, которая подходит для тестирования избегания объектов и тестирования компьютерного зрения. Далее будем рассматривать его использование с SITL и одним транспортным средством.
+
+Поддерживаемые транспортные средства: Quad (Iris and Solo, Hex (Typhoon H480), Generic quad delta VTOL, Tailsitter, Plane, Rover, Submarine/UUV.
+
+## Установка
+[Официальный сайт по установке Gazebo](https://classic.gazebosim.org/tutorials?tut=install_ubuntu&cat=install)
+
+1. Настройте свой компьютер для приема программного обеспечения с package.osrfoundation.org:
+
+`sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu-stable lsb_release -cs main" > /etc/apt/sources.list.d/gazebo-stable.list'`
+`cat /etc/apt/sources.list.d/gazebo-stable.list`
+
+2. Установите ключ
+
+`wget https://packages.osrfoundation.org/gazebo.key -O - | sudo apt-key add -
+
+sudo apt-get update`
+
+3. Установить Gazebo 9.1
+
+`sudo apt-get install gazebo9=9.1*`
+
+4. Сама Gazebo не зависит от ROS, поэтому вам также необходимо установить плагин Gazebo для ROS:
+
+`sudo apt install ros-melodic-gazebo9-*
+
+sudo apt install ros-melodic-gazebo-*`
+
+5. Установка МАВРОС
+
+`sudo apt install ros-melodic-mavros ros-melodic-mavros-extras
+
+roscd mavros
+
+sudo wget https://raw.githubusercontent.com/mavlink/mavros/master/mavros/scripts/install_geographiclib_datasets.sh
+
+sudo chmod a+x ./install_geographiclib_datasets.sh
+
+sudo ./install_geographiclib_datasets.sh `
+
+6. Конфигурация PX4 (версия 1.11)
+
+`git clone https://github.com/PX4/Firmware
+
+mv Firmware PX4_Firmware
+
+cd PX4_Firmware
+
+git checkout -b xtdrone/dev v1.11.0-beta1
+
+git submodule update --init --recursive`
+
+Установите необходимые зависимости Python:
+
+`cd ~/PX4_Firmware
+
+bash
+
+bash ./Tools/setup/ubuntu.sh --no-nuttx --no-sim-tools`
+
+Компилировать:
+
+`make px4_sitl_default gazebo`
+
+# Заключение
