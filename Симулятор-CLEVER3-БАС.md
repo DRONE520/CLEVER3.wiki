@@ -97,6 +97,99 @@ PX4 поддерживает режим HITL для мультикоптеров
 
 Поддерживаемые транспортные средства: Quad (Iris and Solo, Hex (Typhoon H480), Generic quad delta VTOL, Tailsitter, Plane, Rover, Submarine/UUV.
 
+# 5 Установка и настройка необходимых компонент для запуска моделирования в Gazebo
+
+Далее приведена инструкция по установке и настройке необходимых компонент для построения моделирования в Gazebo для Ubuntu 20.04
+
+## Необходимые пакеты
+
+`sudo apt install -y \`
+
+`ninja-build \`
+
+`exiftool \`
+
+`python-argparse \`
+
+`python-empy \`
+
+`python-toml \`
+
+`python-numpy \`
+
+`python-yaml \`
+
+`python-dev \`
+
+`python-pip \`
+
+`ninja-build \`
+
+`protobuf-compiler \`
+
+`libeigen3-dev \`
+
+`genromfs \`
+
+`xmlstarlet \`
+
+`libgstreamer1.0-dev \`
+
+`libgstreamer-plugins-base1.0-dev`
+
+`pip install \`
+
+`pandas \`
+
+`jinja2 \`
+
+`pyserial \`
+
+`cerberus \`
+
+`pyulog \`
+
+`numpy \`
+
+`toml \`
+
+`pyquaternion`
+`pip install --upgrade setuptools`
+
+`python -m pip install --upgrade pip`
+
+## Установка ROS 
+
+Задайте список sources.list:
+
+`sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'`
+
+Установите ключ:
+
+`curl -sSL 'http://keyserver.ubuntu.com/pks/lookup?op=get&search=0xC1CF6E31E6BADE8868B172B4F42ED6FBAB17C654' | sudo apt-key add –`
+
+Установка ROS:
+
+`sudo apt update`
+
+`sudo apt install ros-noetic-desktop`
+
+Настройте среду:
+
+`echo "source /opt/ros/melodic/setup.bash" >> ~/.bashrc`
+
+`source ~/.bashrc`
+
+Создайте зависимости:
+
+`sudo apt install python-rosdep python-rosinstall python-rosinstall-generator python-wstool build-essential`
+
+`sudo rosdep init`
+
+Выполните обновление rosdep:
+
+`rosdep update`
+
 ## Установка Gazebo
 [Официальный сайт по установке Gazebo](https://classic.gazebosim.org/tutorials?tut=install_ubuntu&cat=install)
 
@@ -111,19 +204,17 @@ PX4 поддерживает режим HITL для мультикоптеров
 
 `sudo apt-get update`
 
-3. Установить Gazebo 9.1
+3. Установить Gazebo 
 
-`sudo apt-get install gazebo9=9.1*`
+`sudo apt-get install gazebo11`
 
 4. Сама Gazebo не зависит от ROS, поэтому вам также необходимо установить плагин Gazebo для ROS:
 
-`sudo apt install ros-melodic-gazebo9-*`
-
-`sudo apt install ros-melodic-gazebo-*`
+`sudo apt install ros-noetic-gazebo11`
 
 5. Установка МАВРОС
 
-`sudo apt install ros-melodic-mavros ros-melodic-mavros-extras`
+`sudo apt install ros-melodic-mavros ros-noetic-mavros-extras`
 
 `roscd mavros`
 
@@ -157,50 +248,32 @@ PX4 поддерживает режим HITL для мультикоптеров
 
 `make px4_sitl_default gazebo`
 
-## Установка ROS2
-[ROS2](https://www.ros.org/) (операционная система роботов) может использоваться с PX4 и симулятором Gazebo. Он использует узел [MAVROS](https://docs.px4.io/master/en/ros/mavros_installation.html) MAVLink для связи с PX4.
+# 6 Запуск моделирования с использованием камеры в Gazebo
+В данном разделе будет реализовано добавление простых объектов на сцену в Gazebo перед БПЛА для того, чтобы в дальнейшем отслеживать их на видео. Далее будет реализована передача видео-потока с Gazebo в QGroundControl. 
+QGroundControl позволяет считывать данные видео-потока с порта 5600 из Gazebo, для реализации установим QGroundControl.
 
-1. Установка Locale
+## Установка QGroundControll
 
-Нам нужно убедиться, что наша система использует UTF-8:
+1. В командной строке введите:
 
-`sudo apt update && sudo apt install locales`
-`sudo locale-gen en_US en_US.UTF-8`
-`sudo update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8`
-`export LANG=en_US.UTF-8`
+`sudo usermod -a -G dialout $USER`
+`sudo apt-get remove modemmanager -y`
+`sudo apt install gstreamer1.0-plugins-bad gstreamer1.0-libav gstreamer1.0-gl -y`
+`sudo apt install libfuse2 -y`
+`sudo apt install libxcb-xinerama0 libxkbcommon-x11-0 libxcb-cursor0 -y`
 
-2. Добавление репозитория ROS 2
+2. Выйдите из системы и войдите снова, чтобы включить изменение прав пользователя.
+3. Загрузите [QGroundControl.AppImage](https://d176tv9ibo4jno.cloudfront.net/latest/QGroundControl.AppImage)
+4. Установите (и запустите) с помощью команд терминала:
 
-`sudo apt update && sudo apt install curl gnupg2 lsb-release`
-`curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo apt-key add -`
+`chmod +x ./QGroundControl.AppImage`
+`./QGroundControl.AppImage  (or double click)`
 
-Добавьте репозиторий в список источников:
+## Запуск программного (SITL) моделирования с включенным видео-потоком
+Для простоты в данном разделе используется не простой БПЛА, а БПЛА с уже установленной камерой. Если вы хотите использовать камеру на определенной модели, вам будет необходимо добавить её с помощью ROS. 
 
-`sudo sh -c 'echo "deb [arch=$(dpkg --print-architecture)] http://packages.ros.org/ros2/ubuntu $(lsb_release -cs) main" > /etc/apt/sources.list.d/ros2.list'`
+1. Для того, чтобы QGroundControl начал принимать с Gazebo видеопоток, необходимо изменить настройки:
+1.1 Откройте Application Settings > General и установите настройки как на картинке: 
+![Video_settings_QGC](https://docs.px4.io/main/assets/qgc_gazebo_video_stream_udp.CqLa7f_-.png)
 
-3. Установка ROS 2
-
-Сначала обновите список пакетов:
-
-`sudo apt update`
-
-Затем установите ROS 2:
-
-`sudo apt install ros-humble-desktop`
-`sudo apt install ros-humble-ros-base`
-`sudo apt install ros-dev-tools`
-
-4. Источник ROS 2 setup.bash в .bashrc
-
-Это позволит ROS 2 быть доступным каждый раз, когда вы открываете новое окно терминала:
-
-`echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc`
-
-Обновите существующий терминал, запустив:
-
-`source ~/.bashrc`
-
-5. Установите пакет setuptools. Это предотвращает ошибки при компиляции пакетов.
-
-`pip3 install setuptools==58.2.0`
 # Заключение
